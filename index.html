@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예배 출결 관리</title>
+<style>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#172739;--muted:#68798b;--line:#dbe3eb;--primary:#166c59;--primary2:#e8f5ef;--orange:#aa6319;--red:#b74437;--blue:#3764a5;--radius:15px}
+*{box-sizing:border-box}body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:9px;font-weight:650;white-space:nowrap}button:hover{background:#f1f5f7}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--primary);color:#fff;border-color:var(--primary)}.primary:hover{background:#115d4b}.danger{color:var(--red)}.ghost{background:transparent}.small{padding:6px 10px;font-size:12px}.top{background:#173c35;color:white;padding:22px 30px 19px;display:flex;align-items:center;justify-content:space-between;gap:20px}.top h1{font-size:22px;margin:0 0 5px;letter-spacing:-.06em}.top p{margin:0;color:#c9e3da;font-size:12px}.top .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top button{background:#31534b;border:1px solid #51726a;color:white}.shell{max-width:1480px;margin:0 auto;padding:22px 26px 50px}.tabs{display:flex;gap:8px;padding:6px;background:#e7edf0;border-radius:11px;margin-bottom:18px;overflow:auto}.tab{border:0;background:transparent;padding:10px 18px;color:#657684}.tab.active{background:white;color:var(--primary);box-shadow:0 1px 4px #172b3317}.datebar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}.date-set{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.date-set strong{font-size:15px}input,select,textarea{border:1px solid #cbd7df;border-radius:8px;padding:10px 12px;max-width:100%;background:white;color:var(--ink)}input:focus,textarea:focus,select:focus{outline:2px solid #91cdbb;outline-offset:1px}.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:18px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 15px}.metric .label{color:var(--muted);font-size:12px;display:block}.metric strong{font-size:28px;line-height:1.4;letter-spacing:-.05em}.metric em{font-size:12px;color:var(--muted);font-style:normal;margin-left:4px}.metric.good strong{color:var(--primary)}.metric.warn strong{color:var(--orange)}.metric.bad strong{color:var(--red)}.col2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px;min-width:0}.panel h2{font-size:17px;letter-spacing:-.04em;margin:0 0 9px}.panel h3{font-size:14px;margin:14px 0 8px}.panel p{line-height:1.6;color:var(--muted);margin:8px 0 13px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.panelhead h2{margin:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row.end{justify-content:flex-end}.row.between{justify-content:space-between}.hint{font-size:12px;color:var(--muted);line-height:1.6}.code{font-family:Consolas,monospace;background:#f2f6f7;color:#385c59;padding:10px;border-radius:8px;overflow-wrap:anywhere;font-size:12px}.raw{width:100%;min-height:210px;resize:vertical;line-height:1.6;font-family:Consolas,"Malgun Gothic",monospace;font-size:13px;padding:13px}.report{width:100%;min-height:510px;resize:vertical;line-height:1.55;font-size:14px;white-space:pre}.results{font-size:13px;line-height:1.6;max-height:220px;overflow:auto;border-radius:8px;padding:10px;background:#f5f7f8;margin-top:12px;white-space:pre-wrap}.results:empty{display:none}.info{background:#f2f7fa;border:1px solid #d9e7ec;border-radius:9px;padding:11px 13px;line-height:1.6;color:#456072;font-size:12px;margin-bottom:12px}.warning{background:#fff4e7;border:1px solid #f0d6b6;border-radius:9px;padding:11px 13px;color:#8f5017;line-height:1.6;font-size:12px;margin:10px 0}.pill{display:inline-block;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#edf0f3;color:#506271;white-space:nowrap}.pill.good{background:#e3f2e9;color:#1e7858}.pill.reason{background:#e7effb;color:#345a9b}.pill.bad{background:#fbe9e5;color:#af493e}.pill.warn{background:#fff2de;color:#995713}.tblwrap{overflow:auto;max-height:555px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:680px;text-align:left;font-size:13px}th,td{padding:10px 11px;border-bottom:1px solid #e5eaf0;white-space:nowrap}th{background:#f1f5f7;position:sticky;top:0;z-index:1;font-size:12px;color:#627789}tbody tr:hover{background:#f8fbfa}td.muted{color:var(--muted)}tr.inactive{color:#89939c;background:#f8f9fa}.toolsbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.toolsbar input{flex:1;min-width:160px;max-width:310px}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;font-weight:700;color:#597080}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:70px}.dlg{max-width:600px;width:calc(100% - 28px);border:0;border-radius:15px;padding:24px;box-shadow:0 12px 45px #10292a40}.dlg::backdrop{background:#13282c70}.dlg h2{margin:0 0 16px;font-size:18px}.dlg .field{margin-bottom:12px}.dlg .actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.hidden,[hidden]{display:none!important}.sheetpreview{max-height:475px}.sheetpreview table{min-width:0}.sheetpreview td,.sheetpreview th{padding:7px 10px}.sheetpreview td:nth-child(1){color:#8594a0;text-align:center;width:45px}.sheetpreview td:nth-child(3){background:#f5f9ed;font-weight:650}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#173c35;color:white;box-shadow:0 5px 20px #122e3340;padding:12px 20px;border-radius:10px;z-index:50;max-width:91vw;text-align:center;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s}.toast.show{opacity:1}.page{display:none}.page.active{display:block}.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}.check{display:flex;gap:8px;align-items:center}.check input{width:auto}.statline{font-size:13px;color:var(--muted);margin-bottom:12px}.seg{display:flex;gap:3px;background:#ebf0f2;border-radius:9px;padding:4px}.seg button{border:0;background:transparent;color:#657684;padding:7px 12px;font-size:13px}.seg button.active{background:#fff;color:#166c59;box-shadow:0 1px 3px #1b313323}.mob{display:none}
+@media(max-width:900px){.shell{padding:15px}.top{padding:18px}.col2{grid-template-columns:1fr}.summary{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:12px}.metric strong{font-size:23px}.report{min-height:360px}.top .tools button{font-size:11px;padding:7px}.panel{padding:16px}.datebar{align-items:flex-start}.top h1{font-size:18px}}@media(max-width:480px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.split{grid-template-columns:1fr}.tab{padding:9px 12px}.shell{padding:12px}}
+.live{color:#166c59;font-weight:700}.bulkbar{background:#eef6f3;border:1px solid #d5e7df;border-radius:10px;padding:12px;margin:12px 0}.bulkbar .row+.row{margin-top:8px}.inlinepost{max-width:160px;width:145px;padding:7px 8px;font-size:13px}.inlinepost.blank{background:#fff8ea;border-color:#ecd1a2}.postcell{display:flex;gap:5px;align-items:center}.checkcol{width:35px;text-align:center}.checkcol input{width:16px;height:16px;padding:0;accent-color:var(--primary)}.subhead{font-weight:700;color:#31574d;font-size:13px}.mini{font-size:11px;padding:6px 9px}.pending{color:#a65f17}.raw{min-height:225px}.copytools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.copytools select{font-size:12px}.postcell button{padding:6px 8px;font-size:11px}@media(max-width:600px){.bulkbar .row{align-items:stretch}.bulkbar .row button{white-space:normal}.inlinepost{width:126px}}
+/* Inline attendance editing: preserve the row while the user types. */
+.att-table{min-width:1170px}
+.att-table td{padding:8px 9px;vertical-align:middle}
+.att-table input:not([type=checkbox]),.att-table select{font-size:12px;padding:8px 9px;width:100%;min-width:0}
+.att-table .inline-pre{width:116px}
+.att-table .inlinepost{width:135px}
+.att-table .inline-wa{width:160px}
+.att-table .detail-inputs{display:grid;grid-template-columns:145px 90px 135px;gap:5px;min-width:380px}
+.att-table .inline-wa.missing,.att-table .inlinepost.issue{background:#fff7e8;border-color:#ecd1a2;color:#925813}
+.att-table .inline-wa.day{color:#176b53;background:#eaf6ee;border-color:#cde6d8}
+.att-table .inline-wa.reason{color:#345a9b;background:#eef3fd;border-color:#dbe5f7}
+.att-table .inline-wa.absent{color:#af493e;background:#fff0ee;border-color:#f0d2ce}
+.att-table tr.needs-check{background:#fffcf5}
+.att-table tr.needs-check td:first-child{box-shadow:inset 3px 0 #dfa54e}
+.att-table td.name-cell{min-width:85px}
+.att-table .postcell{min-width:177px}
+/* Report scope and automatic cycle status */
+.scope-label{font-size:12px;font-weight:700;color:#526b60;padding:6px 10px;background:#eef5f1;border:1px solid #dce9e1;border-radius:7px}
+.range-settings{border:1px solid #dce7e2;background:#f6faf8;border-radius:10px;padding:13px;margin:0 0 12px}
+.range-settings .field{flex:1;min-width:108px}
+.range-settings .field select{font-size:13px;padding:8px}
+.range-settings .row{align-items:flex-end}
+.range-settings .hint{margin-top:8px}
+.cycle-note{margin:8px 0 0;color:#506c61;font-size:12px;line-height:1.6}
+/* Version and exception reporting */
+.version-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.version-label{display:inline-flex;align-items:center;gap:6px;background:#e7f5ee;color:#185d43;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:750;letter-spacing:-.015em}
+.top .version-note{font-size:11px;color:#bde0d0}
+.update-dot{width:7px;height:7px;border-radius:50%;background:#44c47f;display:inline-block}
+.report-details{border:1px solid #dce7e2;background:#fbfdfc;border-radius:11px;padding:13px;margin:0 0 15px}
+.report-details .panelhead{margin-bottom:6px}
+.report-details .panelhead h3{margin:0;font-size:14px}
+.detail-list{max-height:430px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.detail-card{border:1px solid #dce7e2;border-radius:9px;padding:10px;background:#fff}
+.detail-card.incomplete{border-left:3px solid #dca65f}
+.detail-card.complete{border-left:3px solid #9bcdb2}
+.detail-card .detail-name{font-weight:750;font-size:14px}
+.detail-card .detail-cohort{color:#65788a;font-size:11px}
+.detail-card .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:9px 0}
+.detail-card .fields input{font-size:13px;padding:8px}
+.detail-card .fields input.missing-field{background:#fff9ee;border-color:#ebcda2}
+.detail-card .history-preview{font-size:11px;color:#596f62;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.detail-card .history-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.detail-card .history-row button{flex:none;font-size:11px}
+.detail-card .field label{font-size:11px}
+#reportDetailStatus{font-size:12px;color:#607585}
+.detail-filter{font-size:12px}
+@media(max-width:480px){.detail-card .fields{grid-template-columns:1fr}.detail-card .history-row{align-items:flex-start;flex-direction:column}.detail-card .history-row button{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>예배 출결 관리</h1><p>사전·사후 출결 취합 및 위아원 보고</p><div class="version-line"><span class="version-label"><span class="update-dot"></span><span id="appVersion">v1.4.0 · 업데이트</span></span><span class="version-note" id="releaseNote">2026.12.30 · 사유·대책 기록 불러오기</span></div></div><div class="tools"><button id="backup">백업 저장</button><button id="restore">백업 불러오기</button><input hidden type="file" id="backupFile" accept=".json,application/json"></div></header>
+<main class="shell"><div id="emptyRosterNotice" class="info" hidden><b>처음 사용하시나요?</b> 기존 출결관리 페이지에서 백업 저장한 JSON 파일을 상단의 ‘백업 불러오기’로 복원하세요. 명단과 과거 출결은 이 브라우저에만 저장됩니다. 백업 파일을 GitHub에 업로드하지 마세요.</div>
+<div class="datebar"><div class="date-set"><strong>예배일</strong><input id="date" type="date"><select id="sessionList" title="저장된 다른 예배일"><option value="">저장된 예배일</option></select><input id="service" value="청년회" placeholder="보고 부서" style="width:104px" aria-label="보고 부서"></div><div class="row"><span id="saveStatus" class="hint">브라우저에 자동 저장</span><button id="clearSession" class="small danger">이 날짜 출결 초기화</button></div></div>
+<nav class="tabs" aria-label="메뉴"><button class="tab active" data-page="input">출결 입력</button><button class="tab" data-page="report">보고서 복사</button><button class="tab" data-page="members">명단 관리</button><button class="tab" data-page="settings">변환·환경 설정</button></nav>
+<div id="metrics" class="summary"></div>
+<section id="input" class="page active">
+<div class="col2">
+<div class="panel"><div class="panelhead"><h2>텔레그램 출결 붙여넣기</h2><button id="sample" class="small">원본 예시 불러오기</button></div><p>원문을 붙여넣으면 사전·사후출결만 자동 반영합니다. 쉼표(,)부터 해당 줄 끝까지는 제외합니다.</p><div class="code">구분 / 구역 / 이름 / 사전출결 / 사후출결</div><textarea id="paste" class="raw" placeholder="총등/2-3/예시이름/정오-4층/정오-4층&#10;교등/2-3/예시이름/당일인증/당일인증&#10;총등/2-3/예시이름/정오-교육관/정오-교육관/"></textarea><div class="row between"><span id="liveStatus" class="hint live">● 자동 반영</span><button id="mergeImport" class="small">+ 추가 취합</button></div><div class="hint">이 입력창은 해당 날짜의 전체 원문입니다. 다른 구역의 메시지는 ‘추가 취합’으로 합치세요. 원문에서 삭제한 줄은 출결에서도 삭제됩니다.</div><div class="row between cycle-note"><span id="cycleStatus">첫 붙여넣기부터 24시간 후 새 예배일로 이동합니다.</span><button id="todayButton" class="small ghost" hidden>오늘로 이동</button></div><div id="importResult" class="results"></div></div>
+<div class="panel"><h2>오늘의 취합 현황</h2><p>기수별 보고 대상만 재적 및 출결 인원에 포함합니다.</p><div id="cohortSummary" class="tblwrap sheetpreview"></div><div class="row end" style="margin-top:14px"><button data-go="report" class="primary">보고서 복사 화면 →</button></div></div>
+</div>
+<div class="panel"><div class="panelhead"><h2>개인별 출결 확인 및 수정</h2><div class="copytools"><span class="scope-label">전체명단</span><button id="quickCopy" class="primary">가나다순으로 사후출결 복사</button></div></div><p class="hint">각 칸에서 바로 수정하면 자동 저장되며 원문과 보고서에 반영됩니다. 사후 미입력·미분류·미출석 및 사유/대책 확인 대상이 위쪽에 표시됩니다.</p><div class="bulkbar"><div class="row between"><span class="subhead" id="blankCount"></span><button id="fillBlankPre" class="primary">빈 사후출결만 사전대로 채우기</button></div><div class="hint">실제 예배가 사전출결과 동일했는지 확인한 후 사용하세요. 사전출결 자체가 비어 있으면 그대로 둡니다.</div><div class="row"><span class="subhead" id="selectedCount">선택 0명</span><button id="fillSelectedPre" class="small">선택 인원 사전대로</button><input id="bulkPost" list="postOptions" placeholder="일괄 적용할 사후출결" style="min-width:160px;flex:1;max-width:250px"><button id="fillSelectedValue" class="small">선택 인원 일괄 적용</button><button id="clearSelection" class="small ghost">선택 해제</button></div></div><datalist id="postOptions"></datalist><div class="toolsbar"><input id="attSearch" placeholder="이름, 구역, 기수 검색"><select id="attFilter"><option value="active">보고 대상</option><option value="postBlank">전체 사후 미입력</option><option value="issues">사후출결 확인 필요</option><option value="changed">사전·사후 다름</option><option value="other">참고 명단</option><option value="all">전체</option></select><span class="hint" id="attCount"></span></div><div class="tblwrap"><table class="att-table"><thead><tr><th class="checkcol"><input type="checkbox" id="selectVisible" aria-label="표시된 전체 선택"></th><th>기수</th><th>구역</th><th>이름</th><th>사전출결</th><th>사후출결</th><th>위아원출결</th><th>사유 · 요일 · 대책</th></tr></thead><tbody id="attBody"></tbody></table></div></div>
+</section>
+<section id="report" class="page">
+<div class="col2">
+<div class="panel"><div class="panelhead"><h2>텔레그램 · 위아원출결</h2><button id="copyTelegram" class="primary">텔레그램 복사</button></div><div class="info">사후출결과 개인별 수정사항이 즉시 반영됩니다. 위아원출결은 자동 변환되며, 직접 분류를 선택할 수도 있습니다. 사후출결이 변경되면 이전 수동 분류는 자동 변환으로 돌아갑니다.</div><div class="range-settings"><div class="row"><div class="field"><label for="rangeStart">시작 기수</label><select id="rangeStart"><option value="">전체</option></select></div><div class="field"><label for="rangeEnd">마지막 기수</label><select id="rangeEnd"><option value="">전체</option></select></div><button id="applyRange" class="small primary">범위 저장</button><button id="clearRange" class="small">전체 기수</button></div><div id="rangeStatus" class="hint live">전체 기수 · 설정 자동 유지</div></div>
+<div class="report-details"><div class="panelhead"><h3>사유출석 · 결석 사유/대책</h3><button id="applyAllHistory" class="small primary">이전 기록으로 빈칸 채우기</button></div><div class="row between"><span id="reportDetailStatus"></span><label class="check detail-filter"><input type="checkbox" id="onlyMissingDetails"> 미작성만 보기</label></div><p class="hint">같은 사람·같은 출결 분류의 지난 기록을 제안합니다. 이번 예배 사정과 동일한지 확인한 후 적용하세요. 이미 작성한 내용은 덮어쓰지 않습니다.</p><div id="detailList" class="detail-list"></div></div>
+<div class="row between" style="margin-bottom:10px"><span class="hint">기수별 / 가나다순</span><span id="reportWarning" class="hint"></span></div><textarea id="telegram" class="report" readonly aria-label="텔레그램 보고문"></textarea></div>
+<div class="panel"><div class="panelhead"><h2>구글 시트 · 예배보고</h2><button id="copySheet" class="primary">가나다순으로 사후출결 복사</button></div><div class="info">구글 시트 명단을 이름 오름차순으로 정렬하고 예배보고 열의 첫 번째 이름 옆 셀에 붙여넣으세요. 이름과 제목 없이 사후출결 값만 복사합니다. 동일 이름이 있으면 구역 순으로 정렬합니다.</div><div class="row between"><span class="scope-label">전체명단</span><span class="live">이름 오름차순 ↑</span></div><p class="hint" id="sheetInfo"></p><div id="sheetWarn"></div><div class="tblwrap sheetpreview"><table><thead><tr><th>순번</th><th>이름</th><th>사후출결</th></tr></thead><tbody id="sheetBody"></tbody></table></div><div class="row end" style="margin-top:12px"><button id="copyNamed">이름 포함 검토용 복사</button><button id="copyAll">전체 사전·사후 복사</button></div></div>
+</div>
+</section>
+<section id="members" class="page">
+<div class="panel"><div class="panelhead"><h2>기수·구역 명단 관리</h2><div class="row"><button id="bulkAdd">일괄 추가</button><button id="addMember" class="primary">+ 명단 추가</button></div></div><p>신규 기수는 직접 추가하세요. 중단·제외된 명단은 비활성화하면 보고 인원에서 제외됩니다. 과거 출결값은 보존되지만 보고서는 현재 명단을 기준으로 재집계합니다.</p><div class="toolsbar"><input id="memberSearch" placeholder="이름, 기수, 구역, 구역장 검색"><select id="memberFilter"><option value="active">보고 대상</option><option value="other">참고·비활성</option><option value="all">전체</option></select><select id="cohortFilter"><option value="">전체 기수</option></select><span id="memberCount" class="hint"></span></div><div class="tblwrap"><table><thead><tr><th>보고 여부</th><th>기수</th><th>구분</th><th>구역</th><th>이름</th><th>구역장</th><th>시트 순번</th><th>관리</th></tr></thead><tbody id="memberBody"></tbody></table></div><div class="row end" style="margin-top:12px"><button hidden id="order2" class="small">구글 시트 순서 설정</button></div></div>
+</section>
+<section id="settings" class="page">
+<div class="panel"><h2>출결 명칭 변환 기준</h2><p>사후출결 원문은 보존하고 위아원 보고용 분류만 자동 변환합니다. 복합 표기는 위에서 아래 순서로 우선 판정합니다.</p><div class="tblwrap"><table><thead><tr><th>사후출결 원문</th><th>위아원출결</th><th>텔레그램 구분</th></tr></thead><tbody>
+<tr><td>결석, 불참</td><td>결석</td><td>4. 결석</td></tr><tr><td>청년줌, 줌, 줌내부복</td><td>온라인예배</td><td>2. 사유출석</td></tr><tr><td>내부복, 내부복(그외)</td><td>심방예배</td><td>2. 사유출석</td></tr><tr><td>대체(대면), 대체예배</td><td>대체예배</td><td>2. 사유출석</td></tr><tr><td>당일인증, 센터예배, 정오, 19:30, 15시30분, 8시 등</td><td>당일대면예배</td><td>1. 당일대면예배 출석</td></tr><tr><td>미출석, 미취합(빈 값), 미확인 표기</td><td>미출석 또는 확인 필요</td><td>3. 미출석</td></tr>
+</tbody></table></div><h3>개별 추가 변환 규칙</h3><p class="hint">원문 명칭을 정확히 입력하고 대응 분류를 지정하세요. 기본 규칙보다 우선합니다.</p><div class="row"><input id="ruleRaw" placeholder="예: 오전예배"><select id="ruleCat"><option>당일대면예배</option><option>온라인예배</option><option>심방예배</option><option>대체예배</option><option>미출석</option><option>결석</option></select><button id="addRule">규칙 추가</button></div><div id="ruleList" style="margin-top:12px"></div></div>
+<div class="panel"><h2>저장과 보안</h2><p>데이터는 이 HTML 파일을 연 브라우저에 저장됩니다. 인터넷 서버로 전송하지 않습니다. 브라우저 저장 데이터가 삭제되거나 파일 위치·브라우저를 바꾸면 명단과 출결이 사라질 수 있으니 상단 백업 저장 기능을 사용하세요.</p><div class="row"><button id="downloadBackup">백업 파일 저장</button><button id="resetApp" class="danger">전체 초기화</button></div></div>
+</section>
+<footer class="foot">오프라인 출결 도구 · 개인 브라우저 저장 · 원본 파일과 별도 동작</footer>
+</main>
+<dialog class="dlg" id="attDialog"><form method="dialog" id="attForm"><h2 id="attTitle">개인 출결 수정</h2><div class="split"><div class="field"><label>사전출결</label><input id="editPre"></div><div class="field"><label>사후출결</label><input id="editPost"></div></div><div class="field"><label>위아원출결 별도 지정 (비우면 사후에서 자동 변환)</label><select id="editOverride"><option value="">자동 변환</option><option>당일대면예배</option><option>온라인예배</option><option>심방예배</option><option>대체예배</option><option>미출석</option><option>결석</option></select></div><div class="split"><div class="field"><label>사유</label><input id="editReason" placeholder="예: 건강상 이유"></div><div class="field"><label>사유출석 요일 (선택)</label><input id="editDay" placeholder="예: 월요일"></div></div><div class="field"><label>결석 대책</label><input id="editPlan" placeholder="예: 상담 예정"></div><div class="actions"><button value="cancel" type="button" onclick="document.getElementById('attDialog').close()">취소</button><button class="primary" id="saveAtt" value="default" type="button">저장</button></div></form></dialog>
+<dialog class="dlg" id="memberDialog"><form method="dialog" id="memberForm"><h2 id="memberTitle">명단 추가</h2><div class="split"><div class="field"><label>이름 *</label><input id="mName" required></div><div class="field"><label>기수 (예: 43-12기)</label><input id="mCohort"></div><div class="field"><label>구분 (입교·총등·교등)</label><input id="mKind" list="kindOptions"><datalist id="kindOptions"><option>입교</option><option>총등</option><option>교등</option></datalist></div><div class="field"><label>구역 *</label><input id="mGroup" placeholder="2-3" required></div><div class="field"><label>구역장</label><input id="mLeader"></div><div class="field"><label>기존 관리 순번 (선택)</label><input id="mOrder" type="number" min="1" step="1" placeholder="자동"></div></div><div class="check"><input id="mActive" type="checkbox" checked><label for="mActive">기수별 보고 대상에 포함</label></div><div class="actions"><button type="button" onclick="document.getElementById('memberDialog').close()">취소</button><button id="saveMember" class="primary" type="button">저장</button></div></form></dialog>
+<dialog class="dlg" id="orderDialog"><h2>구글 시트 명단 순서 설정</h2><p class="hint">구글 시트의 이름 열을 순서대로 복사해 붙여넣으세요. 동명이인이 있을 때는 구역과 이름 두 열을 함께 붙여넣으세요. 보고 대상 전원을 정확히 대조한 후 저장합니다.</p><textarea id="orderPaste" class="raw" placeholder="예시이름&#10;예시이름&#10;예시이름&#10;..."></textarea><div id="orderError" class="results"></div><div class="actions"><button id="alphaOrder">가나다순으로 설정</button><button onclick="document.getElementById('orderDialog').close()">취소</button><button id="saveOrder" class="primary">순서 저장</button></div></dialog>
+<dialog class="dlg" id="bulkDialog"><h2>신규 기수 명단 일괄 추가</h2><p class="hint">기수/구분/구역/이름/구역장 순서로 한 사람씩 한 줄에 붙여넣으세요. 구역장은 생략 가능합니다.</p><textarea id="bulkPaste" class="raw" placeholder="43-12기/입교/2-3/홍길동/김구역장"></textarea><div id="bulkError" class="results"></div><div class="actions"><button onclick="document.getElementById('bulkDialog').close()">취소</button><button id="saveBulk" class="primary">명단 추가</button></div></dialog>
+<dialog class="dlg" id="mergeDialog"><h2>텔레그램 추가 취합</h2><p class="hint">새 메시지를 붙여넣으면 구역과 이름을 기준으로 기존 원문에 추가·갱신합니다. 새 메시지에서 비어 있는 사전·사후 값은 기존 입력을 지우지 않습니다. 쉼표부터 줄 끝까지는 제외하며 사유·요일·대책은 개인별 표에서 따로 입력합니다. 삭제하거나 빈 값으로 바꾸려면 전체 원문에서 직접 수정하세요.</p><textarea id="mergePaste" class="raw" placeholder="입교/1-5/예시이름/정오-교육관/정오-교육관"></textarea><div class="actions"><button onclick="document.getElementById('mergeDialog').close()">취소</button><button id="mergeApply" class="primary">추가 취합 반영</button></div></dialog>
+<div id="toast" class="toast" role="status"></div>
+<script>
+const SEED={"roster":[],"sample":""};
+// Increase APP_VERSION and update the release note with each deployment.
+const APP_VERSION='1.4.0', RELEASE_DATE='2026.12.30', RELEASE_NOTE='사유·대책 기록 불러오기 및 기수 범위 검증';
+const STORAGE='worship-attendance-offline-v1';
+function showVersion(){ $('appVersion').textContent='v'+APP_VERSION+' · 업데이트';$('releaseNote').textContent=RELEASE_DATE+' · '+RELEASE_NOTE; }
+const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x)), trim=x=>String(x??'').trim(), norm=x=>trim(x).replace(/\s+/g,'').normalize('NFKC'), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const initial=()=>({schema:1,roster:clone(SEED.roster),sessions:{},date:today(),service:'청년회',rules:[],orderMode:'alpha',followLatest:true,reportRange:{start:'',end:''}});
+let st=initial(), storageOK=true;
+try{let raw=localStorage.getItem(STORAGE);if(raw){let loaded=JSON.parse(raw);if(loaded.schema===1&&Array.isArray(loaded.roster)&&loaded.sessions)st=loaded}}catch(e){storageOK=false}
+let currentPage='input',sheetSource='post',editId=null,memberId=null,toastTimer,liveTimer=null,selected=new Set(),visibleIds=[];
+const session=()=>st.sessions[st.date]??(st.sessions[st.date]={entries:{},service:st.service||'청년회'});
+const entry=id=>session().entries[id]||{};
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(st));storageOK=true;$('saveStatus').textContent='자동 저장됨'}catch(e){storageOK=false;$('saveStatus').textContent='자동 저장 실패 · 백업 저장 필요'}}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2700)}
+function active(){return st.roster.filter(r=>r.active)}
+function compareKo(a,b){return a.localeCompare(b,'ko',{numeric:true})}
+function ckey(r){return [norm(r.group),norm(r.name)].join('|')}
+function cohortSort(a,b){let x=a.match(/(\d+)\D+(\d+)/),y=b.match(/(\d+)\D+(\d+)/);return x&&y?(+x[1]-+y[1]||+x[2]-+y[2]):compareKo(a,b)}
+function sortedSheet(){let rs=active().slice();return rs.sort((a,b)=>st.orderMode==='custom'?((a.order??1e9)-(b.order??1e9)||compareKo(a.name,b.name)||compareKo(a.group,b.group)):(compareKo(a.name,b.name)||compareKo(a.group,b.group)))}
+function alphaRows(scope='active'){return (scope==='all'?st.roster.slice():active().slice()).sort((a,b)=>compareKo(a.name,b.name)||compareKo(a.group,b.group))}
+function postRows(){return alphaRows('all')}
+function reportRange(){let rr=st.reportRange||{};return {start:typeof rr.start==='string'?rr.start:'',end:typeof rr.end==='string'?rr.end:''}}
+function reportRows(){let {start,end}=reportRange();return active().filter(r=>{let c=trim(r.cohort);return (!start&&!end)||!!c&&(!start||cohortSort(c,start)>=0)&&(!end||cohortSort(c,end)<=0)})}
+function renderRange(){let {start,end}=reportRange(),cohorts=[...new Set([...active().map(r=>trim(r.cohort)).filter(Boolean),start,end].filter(Boolean))].sort(cohortSort);
+ let opts=cohorts.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+ $('rangeStart').innerHTML='<option value="">전체 (시작 제한 없음)</option>'+opts;$('rangeStart').value=start;
+ $('rangeEnd').innerHTML='<option value="">전체 (끝 제한 없음)</option>'+opts;$('rangeEnd').value=end;
+ $('rangeStatus').textContent=(start||end?(start||'첫 기수')+' ~ '+(end||'마지막 기수'):'전체 기수')+' · '+reportRows().length+'명 · 설정 유지';
+ $('copyTelegram').disabled=!reportRows().length;
+}
+function setReportRange(start,end){if(start&&end&&cohortSort(start,end)>0){toast('시작 기수는 마지막 기수보다 이후일 수 없습니다.');return false}if(!st.reportRange||st.reportRange.start!==start||st.reportRange.end!==end){st.reportRange={start,end};save()}renderRange();renderReport();return true}
+function classify(raw){let s=norm(attendanceValue(raw));if(!s)return{cat:'미취합',type:'missing'};let rule=st.rules.find(x=>norm(x.raw)===s);let cat=rule?.cat;if(!cat){if(/결석|불참/.test(s))cat='결석';else if(/미출석|미취합|미확인/.test(s))cat='미출석';else if(/줌|zoom|온라인예배/i.test(s))cat='온라인예배';else if(/내부복|심방예배/.test(s))cat='심방예배';else if(/대체\(?대면\)?|대체예배|대체\(대면\)/.test(s))cat='대체예배';else if(/당일인증|센터예배|당일대면예배|^정오|^\d{1,2}:\d{2}|^\d{1,2}시/.test(s))cat='당일대면예배';else return{cat:'확인 필요',type:'unknown'}}return{cat,type:cat==='당일대면예배'?'day':cat==='결석'?'absent':cat==='미출석'?'missing':'reason'}}
+function entryResult(e){return classify(trim(e.post)?(e.wa||e.post):'')}
+function result(r){return entryResult(entry(r.id))}
+function rawSheet(s){s=attendanceValue(s);if(!s)return '';s=s.replace(/^(\d{1,2})시\s*(\d{1,2})분\s*$/,'$1:$2').replace(/^(\d{1,2})시\s*$/,'$1:00');if(/^\d{1,2}:\d{1,2}$/.test(s)){let [h,m]=s.split(':');return h+':'+m.padStart(2,'0')}if(/^줌\s*내부복/.test(s))s=s.replace(/\s+/g,'');return s}
+function autoReason(e){let raw=attendanceValue(e.post);let m=raw.match(/(?:결석|불참)[,，:：\s-]+(.+)/);return e.reason!==undefined?trim(e.reason):trim(m?.[1])}
+function counts(rs){let out={day:0,reason:0,missing:0,unknown:0,absent:0,received:0};for(let r of rs){out[result(r).type]++;if(trim(entry(r.id).post))out.received++}return out}
+function updateMetrics(){let rs=active(),n=counts(rs);$('metrics').innerHTML=[['보고 재적',rs.length,'',''],['당일대면',n.day,'good',''],['사유출석',n.reason,'good',''],['미출석·미취합',n.missing+n.unknown,'warn',''],['결석',n.absent,'bad','']].map(([l,v,c])=>'<div class="metric '+c+'"><span class="label">'+l+'</span><strong>'+v+'</strong><em>명</em></div>').join('')}
+function badge(r){let x=result(r),c={day:'good',reason:'reason',absent:'bad',missing:'warn',unknown:'warn'}[x.type];return '<span class="pill '+c+'">'+esc(x.cat)+'</span>'}
+function groups(rs){let m=new Map();for(let r of rs){let k=r.cohort||'기수 미지정';if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return [...m].sort((a,b)=>cohortSort(a[0],b[0]))}
+function renderCohorts(){let rows=groups(active()).map(([k,rs])=>{let n=counts(rs);return '<tr><td>'+esc(k)+'</td><td>'+rs.length+'</td><td>'+n.received+'</td><td>'+n.day+'</td><td>'+n.reason+'</td><td>'+(n.missing+n.unknown)+'</td><td>'+n.absent+'</td></tr>'}).join('');$('cohortSummary').innerHTML='<table><thead><tr><th>기수</th><th>재적</th><th>사후취합</th><th>대면</th><th>사유</th><th>미출석</th><th>결석</th></tr></thead><tbody>'+rows+'</tbody></table>'}
+function sortRoster(rs){return rs.slice().sort((a,b)=>cohortSort(a.cohort||'기수 미지정',b.cohort||'기수 미지정')||compareKo(a.name,b.name)||compareKo(a.group,b.group))}
+function hasSearch(r,q){return norm([r.name,r.group,r.cohort,r.leader,r.kind].join(' ')).includes(norm(q))}
+function attPriority(r){
+ let e=entry(r.id),x=result(r);
+ if(!trim(e.post))return 0;
+ if(['missing','unknown'].includes(x.type))return 1;
+ if(['reason','absent'].includes(x.type)&&(!autoReason(e)||!trim(e.plan)))return 2;
+ return 3;
+}
+function attRows(){
+ let f=$('attFilter').value,q=$('attSearch').value;
+ return sortRoster(st.roster.filter(r=>{let e=entry(r.id);return hasSearch(r,q)&&(f==='all'||(f==='active'&&r.active)||(f==='other'&&!r.active)||(f==='postBlank'&&!trim(e.post))||(f==='issues'&&r.active&&attPriority(r)<3)||(f==='changed'&&trim(e.pre)!==trim(e.post)))})).sort((a,b)=>attPriority(a)-attPriority(b));
+}
+const waCategories=['당일대면예배','온라인예배','심방예배','대체예배','미출석','결석'];
+function fieldInput(r,e,k,label,cls='',list=false){return '<input class="'+cls+'" data-field="'+k+'" data-id="'+esc(r.id)+'" value="'+esc(e[k]||'')+'" placeholder="'+label+'" aria-label="'+esc(r.name)+' '+label+'"'+(list?' list="postOptions"':'')+'>'}
+function waOptions(e){return '<option value="">자동 · '+esc(classify(e.post).cat)+'</option>'+waCategories.map(c=>'<option value="'+c+'" '+(e.wa===c?'selected':'')+'>'+c+'</option>').join('')}
+function rowHtml(r){let e=entry(r.id),x=result(r),rank=attPriority(r);
+ return '<tr data-row="'+esc(r.id)+'" class="'+(!r.active?'inactive ':'')+(rank<3?'needs-check':'')+'"><td class="checkcol"><input type="checkbox" data-select="'+esc(r.id)+'" aria-label="'+esc(r.name)+' 선택" '+(selected.has(r.id)?'checked':'')+'></td><td>'+esc(r.cohort||'참고')+'</td><td>'+esc(r.group)+'</td><td class="name-cell"><b>'+esc(r.name)+'</b></td><td>'+fieldInput(r,e,'pre','사전출결','inline-pre',true)+'</td><td><div class="postcell">'+fieldInput(r,e,'post','사후출결','inlinepost '+(rank<2?'issue':''),true)+'<button class="mini" data-same="'+esc(r.id)+'" '+(!trim(e.pre)?'disabled':'')+' title="사전출결과 동일하게 입력">동일</button></div></td><td><select class="inline-wa '+x.type+'" data-field="wa" data-id="'+esc(r.id)+'" aria-label="'+esc(r.name)+' 위아원출결" '+(!trim(e.post)?'disabled':'')+'>'+waOptions(e)+'</select></td><td><div class="detail-inputs">'+fieldInput(r,e,'reason','사유')+fieldInput(r,e,'day','요일')+fieldInput(r,e,'plan','대책')+'</div></td></tr>';
+}
+function renderAtt(){
+ let rs=attRows();
+ visibleIds=rs.map(r=>r.id);$('attCount').textContent=rs.length+'명 · 확인 필요 '+rs.filter(r=>attPriority(r)<3).length+'명';
+ $('attBody').innerHTML=rs.map(rowHtml).join('')||'<tr><td colspan="8">표시할 명단이 없습니다.</td></tr>';
+ let opts=[...new Set(['정오','정오-1층','정오-4층','정오-5층','정오-교육관','19시30분','15시30분','8시','당일인증','센터예배','청년줌','줌','줌내부복','내부복(그외)','대체(대면)','결석','미출석',...Object.values(session().entries).flatMap(e=>[e.pre,e.post]).filter(Boolean)])];
+ $('postOptions').innerHTML=opts.map(x=>'<option value="'+esc(x)+'"></option>').join('');
+ renderSelection();
+}
+function refreshRow(r,row){
+ let e=entry(r.id),x=result(r),rank=attPriority(r),w=row.querySelector('[data-field=wa]');
+ row.classList.toggle('needs-check',rank<3);
+ row.querySelector('[data-field=post]').classList.toggle('issue',rank<2);
+ row.querySelector('[data-same]').disabled=!trim(e.pre);
+ w.options[0].textContent='자동 · '+classify(e.post).cat;
+ w.value=e.wa||'';w.disabled=!trim(e.post);w.className='inline-wa '+x.type;
+}
+let sortTimer=null;
+function scheduleAttOrder(){clearTimeout(sortTimer);sortTimer=setTimeout(syncAttOrder,180)}
+function syncAttOrder(){
+ let body=$('attBody'),rows=attRows(),byId=new Map([...body.querySelectorAll('tr[data-row]')].map(row=>[row.dataset.row,row])),focused=document.activeElement?.closest('tr[data-row]');
+ if(focused&&!rows.some(r=>r.id===focused.dataset.row))return;
+ if(rows.some(r=>!byId.has(r.id))||!rows.length){renderAtt();return}
+ let wanted=new Set(rows.map(r=>r.id));for(let [id,row] of byId)if(!wanted.has(id))row.remove();
+ let anchor=null;
+ for(let i=rows.length-1;i>=0;i--){let row=byId.get(rows[i].id);if(row!==focused&&row.nextElementSibling!==anchor)body.insertBefore(row,anchor);anchor=row}
+ visibleIds=rows.map(r=>r.id);$('attCount').textContent=rows.length+'명 · 확인 필요 '+rows.filter(r=>attPriority(r)<3).length+'명';renderSelection();
+}
+function commitInline(t){
+ let k=t.dataset.field,r=st.roster.find(r=>r.id===t.dataset.id);
+ if(!r||!['pre','post','wa','reason','day','plan'].includes(k))return;
+ let value=['pre','post'].includes(k)?attendanceValue(t.value):trim(t.value);
+ if(['pre','post'].includes(k)&&/[\/\r\n]/.test(value)){t.setCustomValidity('원문 구분 기호인 / 는 입력할 수 없습니다.');t.reportValidity();return}
+ t.setCustomValidity('');if(['pre','post'].includes(k)&&t.value!==value&&/[,，]/.test(t.value))t.value=value;
+ flushLive();let ss=initRaw(),old=entry(r.id);
+ if(trim(old[k])===value)return;
+ let e={...old,[k]:value};
+ if(k==='post')e.wa='';
+ ss.entries[r.id]=e;setRawLine(r,e);save();
+ let row=t.closest('tr');if(row?.isConnected)refreshRow(r,row);
+ updateMetrics();renderCohorts();renderReport();renderSelection();
+ $('liveStatus').textContent='● 자동 반영 완료';
+ $('importResult').textContent=r.name+' · 원문과 보고서 동기화 완료';
+}
+function renderSelection(){
+ let n=st.roster.filter(r=>trim(entry(r.id).pre)&&!trim(entry(r.id).post)).length;
+ $('blankCount').textContent='사전 입력 · 사후 미입력 '+n+'명 (전체 명단)';
+ $('fillBlankPre').disabled=!n; $('selectedCount').textContent='선택 '+selected.size+'명';
+ $('fillSelectedPre').disabled=!selected.size;$('fillSelectedValue').disabled=!selected.size;
+ $('selectVisible').checked=visibleIds.length>0&&visibleIds.every(id=>selected.has(id));
+ $('selectVisible').indeterminate=visibleIds.some(id=>selected.has(id))&&!$('selectVisible').checked;
+}
+function renderMembers(){let old=$('cohortFilter').value;let cs=[...new Set(st.roster.map(r=>r.cohort).filter(Boolean))].sort(cohortSort);$('cohortFilter').innerHTML='<option value="">전체 기수</option>'+cs.map(c=>'<option>'+esc(c)+'</option>').join('');if(cs.includes(old))$('cohortFilter').value=old;let f=$('memberFilter').value,q=$('memberSearch').value,c=$('cohortFilter').value;let rs=sortRoster(st.roster.filter(r=>hasSearch(r,q)&&(!c||r.cohort===c)&&(f==='all'||(f==='active'&&r.active)||(f==='other'&&!r.active))));$('memberCount').textContent=rs.length+'명';let ord=new Map(alphaRows().map((r,i)=>[r.id,i+1]));$('memberBody').innerHTML=rs.map(r=>'<tr'+(!r.active?' class="inactive"':'')+'><td><span class="pill '+(r.active?'good':'')+'">'+(r.active?'포함':'제외')+'</span></td><td>'+esc(r.cohort||'—')+'</td><td>'+esc(r.kind||'—')+'</td><td>'+esc(r.group)+'</td><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.leader||'—')+'</td><td>'+esc(ord.get(r.id)||'—')+'</td><td><button class="small" data-member="'+esc(r.id)+'">수정</button> <button class="small '+(r.active?'danger':'')+'" data-toggle="'+esc(r.id)+'">'+(r.active?'제외':'포함')+'</button></td></tr>').join('')||'<tr><td colspan="8">표시할 명단이 없습니다.</td></tr>'}
+function reportBuckets(rs=reportRows()){let b={day:[],reason:[],missing:[],unknown:[],absent:[]};for(let r of rs)b[result(r).type].push(r);return b}
+function reportText(rs=reportRows()){
+ let b=reportBuckets(rs),d=new Date(st.date+'T12:00:00'),day=['주일','월','화','수','목','금','토'][d.getDay()],line=['🙏 금일 출석 올려주세요 😊',(d.getMonth()+1)+'월 '+d.getDate()+'일 '+day+' '+(session().service||'청년회'),'새신자 출결재적: '+rs.length+'명','1. 당일대면예배 출석 - '+b.day.length+'명'];
+ for(let [c,rr] of groups(b.day))line.push(c+':',...rr.sort((a,b)=>compareKo(a.name,b.name)).map(r=>r.name));
+ line.push('2. 사유출석(이름/사유/방법,요일/대책) - '+b.reason.length+'명');
+ for(let r of sortRoster(b.reason)){let e=entry(r.id);line.push((r.cohort||'기수 미지정')+': '+r.name+'/'+(autoReason(e)||'[사유 미입력]')+'/'+result(r).cat+(e.day?', '+e.day:'')+'/'+(trim(e.plan)||'[대책 미입력]'))}
+ line.push('3. 미출석 - '+(b.missing.length+b.unknown.length)+'명');
+ for(let r of sortRoster([...b.missing,...b.unknown]))line.push((r.cohort||'기수 미지정')+': '+r.name+'/'+(result(r).type==='unknown'?'확인 필요('+attendanceValue(entry(r.id).post)+')':result(r).cat));
+ line.push('4. 결석(이름/사유/대책) - '+b.absent.length+'명');
+ for(let r of sortRoster(b.absent)){let e=entry(r.id);line.push((r.cohort||'기수 미지정')+': '+r.name+'/'+(autoReason(e)||'[사유 미입력]')+'/'+(trim(e.plan)||'[대책 미입력]'))}
+ return line.join('\n');
+}
+function detailMissing(r){let e=entry(r.id);return !autoReason(e)||!trim(e.plan)}
+function detailRows(rs=reportRows()){return sortRoster(rs.filter(r=>['reason','absent'].includes(result(r).type))).sort((a,b)=>Number(detailMissing(b))-Number(detailMissing(a)))}
+function historicalDetails(r){
+ let current=entry(r.id),cat=result(r).cat,out={};
+ // Only earlier dates, same member ID, and same attendance classification; never borrow from other people.
+ for(let date of Object.keys(st.sessions).filter(d=>d<st.date).sort().reverse()){
+  let e=st.sessions[date]?.entries?.[r.id];if(!e||entryResult(e).cat!==cat)continue;
+  if(!out.reason&&!autoReason(current)&&autoReason(e))out.reason={value:autoReason(e),date};
+  if(!out.plan&&!trim(current.plan)&&trim(e.plan))out.plan={value:trim(e.plan),date};
+  if((autoReason(current)||out.reason)&&(trim(current.plan)||out.plan))break;
+ }
+ return out;
+}
+function detailField(r,k,label,value,missing=false){return '<div class="field"><label for="report-'+esc(r.id)+'-'+k+'">'+label+'</label><input id="report-'+esc(r.id)+'-'+k+'" data-report-field="'+k+'" data-report-id="'+esc(r.id)+'" value="'+esc(value||'')+'" placeholder="'+label+' 입력" class="'+(missing?'missing-field':'')+'"></div>'}
+function historyDescription(h){
+ let lines=[];if(h.reason)lines.push(h.reason.date.slice(5).replace('-','월 ')+'일 사유: '+h.reason.value);if(h.plan)lines.push(h.plan.date.slice(5).replace('-','월 ')+'일 대책: '+h.plan.value);return lines.join('\n')
+}
+function detailCard(r){
+ let e=entry(r.id),x=result(r),h=historicalDetails(r),need=detailMissing(r);
+ return '<article class="detail-card '+(need?'incomplete':'complete')+'" data-detail-row="'+esc(r.id)+'"><div class="row between"><div><span class="detail-name">'+esc(r.name)+'</span> <span class="detail-cohort">'+esc(r.cohort||'기수 미지정')+' · '+esc(r.group)+'</span></div><span class="pill '+(x.type==='absent'?'bad':'reason')+'">'+esc(x.cat)+'</span></div><div class="fields">'+detailField(r,'reason','사유',autoReason(e),!autoReason(e))+detailField(r,'plan','대책',e.plan,!trim(e.plan))+(x.type==='reason'?detailField(r,'day','예배요일 (선택)',e.day):'')+'</div><div class="history-row"><div class="history-preview">'+esc(historyDescription(h)||(need?'같은 분류의 이전 기록 없음':'작성 완료'))+'</div><button class="small" data-history-apply="'+esc(r.id)+'" '+(!h.reason&&!h.plan?'disabled':'')+'>이전 기록 적용</button></div></article>';
+}
+function refreshDetailStats(rs=reportRows()){
+ let rows=detailRows(rs),missing=rows.filter(detailMissing).length;
+ $('reportDetailStatus').textContent=rows.length+'명 · 미작성 '+missing+'명';
+ $('applyAllHistory').disabled=!rows.some(r=>{let h=historicalDetails(r);return h.reason||h.plan});
+}
+function renderDetails(rs=reportRows()){
+ let rows=detailRows(rs);if($('onlyMissingDetails').checked)rows=rows.filter(detailMissing);
+ $('detailList').innerHTML=rows.map(detailCard).join('')||'<div class="hint" style="padding:8px">'+(detailRows(rs).length?'모든 사유·대책 작성 완료':'선택 범위에 사유출석·결석자가 없습니다.')+'</div>';
+ refreshDetailStats(rs);
+}
+function refreshDetailCard(r,card){
+ if(!card?.isConnected)return;
+ let e=entry(r.id),h=historicalDetails(r),need=detailMissing(r);
+ card.classList.toggle('incomplete',need);card.classList.toggle('complete',!need);
+ card.querySelector('[data-report-field=reason]').classList.toggle('missing-field',!autoReason(e));
+ card.querySelector('[data-report-field=plan]').classList.toggle('missing-field',!trim(e.plan));
+ card.querySelector('.history-preview').textContent=historyDescription(h)||(need?'같은 분류의 이전 기록 없음':'작성 완료');
+ card.querySelector('[data-history-apply]').disabled=!h.reason&&!h.plan;
+}
+function commitReportDetail(t){
+ let k=t.dataset.reportField,r=detailRows().find(r=>r.id===t.dataset.reportId);if(!r||!['reason','plan','day'].includes(k))return;
+ let val=trim(t.value),e=entry(r.id);if((k==='reason'?autoReason(e):trim(e[k]))===val)return;
+ session().entries[r.id]={...e,[k]:val};save();renderReport(false);refreshDetailCard(r,t.closest?.('[data-detail-row]'));refreshDetailStats();renderAtt();
+}
+function applyHistoricalDetails(rows){
+ let n=0,fields=0;
+ for(let r of rows){let h=historicalDetails(r),e=entry(r.id),next={...e},changed=false;
+  for(let k of ['reason','plan']){if(h[k]&&!(k==='reason'?autoReason(e):trim(e[k]))){next[k]=h[k].value;changed=true;fields++}}
+  if(changed){session().entries[r.id]=next;n++}
+ }
+ if(n){save();renderReport();renderAtt();toast(n+'명 · 빈칸 '+fields+'개 이전 기록 반영')}else toast('반영할 이전 기록이 없습니다.');
+ return n;
+}
+function renderReport(updateDetails=true){
+ let rs=postRows(),un=rs.filter(r=>!trim(entry(r.id).post)).length,ar=reportRows(),ct=counts(ar),exceptions=detailRows(ar),needs=exceptions.filter(r=>!autoReason(entry(r.id))).length,plans=exceptions.filter(r=>!trim(entry(r.id).plan)).length;
+ $('telegram').value=reportText(ar);$('reportWarning').textContent=[parseLines(initRaw().rawText).blocked?'원문 오류 확인 필요':'',ar.some(r=>!trim(entry(r.id).post))?'사후 미입력 '+ar.filter(r=>!trim(entry(r.id).post)).length+'명':'',ct.unknown?'미분류 '+ct.unknown+'명':'',needs?'사유 미입력 '+needs+'명':'',plans?'대책 미입력 '+plans+'명':''].filter(Boolean).join(' · ');
+ if(updateDetails)renderDetails(ar);
+ $('sheetInfo').textContent=rs.length+'행 · 전체명단 · 이름 오름차순 · 사후출결만';
+ $('sheetWarn').innerHTML=un?'<div class="warning">빈 사후출결 '+un+'명. 해당 위치도 빈 행으로 유지합니다. 붙여넣기 전에 실제 출결과 명단을 확인하세요.</div>':'';
+ let nameCounts=new Map();for(let r of rs)nameCounts.set(r.name,(nameCounts.get(r.name)||0)+1);
+ $('sheetBody').innerHTML=rs.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.name)+(nameCounts.get(r.name)>1?' ('+esc(r.group)+')':'')+'</td><td>'+esc(rawSheet(entry(r.id).post)||'')+'</td></tr>').join('')
+}
+function renderRules(){$('ruleList').innerHTML=st.rules.map((r,i)=>'<div class="row between" style="padding:9px;border-bottom:1px solid #e4eaed"><span>'+esc(r.raw)+' → <b>'+esc(r.cat)+'</b></span> <button class="small danger" data-rule="'+i+'">삭제</button></div>').join('')||'<span class="hint">추가 규칙 없음</span>'}
+function renderDates(){$('date').value=st.date;$('service').value=session().service||st.service||'청년회';$('sessionList').innerHTML='<option value="">저장된 예배일</option>'+Object.keys(st.sessions).sort().reverse().map(d=>'<option value="'+esc(d)+'">'+esc(d)+'</option>').join('')}
+function render(){$('emptyRosterNotice').hidden=!!st.roster.length;$('sample').hidden=!SEED.sample;updateMetrics();renderCohorts();renderAtt();renderMembers();renderRange();renderReport();renderRules();renderDates();renderCycle();if(!storageOK)$('saveStatus').textContent='자동 저장 불가 · 백업 저장 필요'}
+function go(page){flushLive();currentPage=page;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('active',e.id===page));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.page===page));render()}
+function changeDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;flushLive();st.date=d;st.followLatest=d===today();selected.clear();loadRaw();save();render();scheduleCycle()}
+// The five source fields are kept; commas (ASCII/fullwidth/Korean punctuation) and any later fields are ignored.
+function cleanRaw(text){return String(text??'').replace(/\r/g,'').split('\n').map(line=>{let head=line.split(/[,，]/,1)[0];let parts=head.split('/');return parts.length>5?parts.slice(0,5).join('/'):head}).join('\n')}
+function attendanceValue(v){return trim(String(v??'').split(/[,，]/,1)[0])}
+function parseLines(text){
+ let parsed=[],notes=[],seen=new Map(),conflicts=new Set(),blocked=false;
+ let rows=cleanRaw(text).split('\n');
+ for(let i=0;i<rows.length;i++){
+  let line=trim(rows[i]).replace(/\\+$/,'').trim();if(!line)continue;
+  if(/^양식\s*\)?\s*[:：]?\s*\//.test(line)||(/^구분\s*\//.test(line)&&/사전출결/.test(line)))continue;
+  let parts=line.split('/').map(trim);
+  if(parts.length<3||parts.length>5||!parts[0]||!parts[1]||!parts[2]){notes.push((i+1)+'행 형식 확인: '+line);blocked=true;continue}
+  let [kind,group,name,pre='',post='']=parts;
+  let hits=st.roster.filter(r=>ckey(r)===norm(group)+'|'+norm(name));
+  if(hits.length!==1){notes.push((i+1)+'행 '+name+' ('+group+'): '+(hits.length?'동일 명단 중복':'명단 미일치'));blocked=true;continue}
+  let r=hits[0];if(norm(r.kind)!==norm(kind))notes.push((i+1)+'행 '+name+': 구분 불일치(명단 '+(r.kind||'없음')+', 입력 '+kind+') — 구역·이름 일치로 반영');
+  let item={r,pre,post,line:i+1};
+  if(seen.has(r.id)){let old=seen.get(r.id);if(['pre','post'].some(k=>old[k]!==item[k])){conflicts.add(r.id);blocked=true;notes.push((i+1)+'행 '+name+': 서로 다른 중복 입력, 기존 출결 유지')}else notes.push((i+1)+'행 '+name+': 중복 동일값 생략');continue}seen.set(r.id,item)
+ }
+ for(let item of seen.values())if(!conflicts.has(item.r.id))parsed.push(item);
+ return {parsed,notes,blocked};
+}
+function entryLine(r,e){return [r.kind||'입교',r.group,r.name,attendanceValue(e.pre),attendanceValue(e.post)].join('/')}
+function initRaw(){let ss=session();if(typeof ss.rawText!=='string'){let rs=st.roster.filter(r=>Object.keys(ss.entries[r.id]||{}).length);ss.rawText=rs.map(r=>entryLine(r,ss.entries[r.id])).join('\n');ss.sourceIds=rs.map(r=>r.id)}if(!Array.isArray(ss.sourceIds))ss.sourceIds=parseLines(ss.rawText).parsed.map(x=>x.r.id);return ss}
+function loadRaw(){clearTimeout(liveTimer);let ss=initRaw();ss.rawText=cleanRaw(ss.rawText);$('paste').value=ss.rawText;$('liveStatus').textContent='● 자동 반영';$('importResult').textContent=''}
+const CYCLE_MS=24*60*60*1000;
+let cycleTimer=null;
+function markFirstPaste(now=Date.now()){let ss=session();if(!Number.isFinite(ss.firstPasteAt)||ss.firstPasteAt<=0){ss.firstPasteAt=now;return true}return false}
+function renderCycle(){let ss=session(),past=st.followLatest===false,has=Number.isFinite(ss.firstPasteAt)&&ss.firstPasteAt>0;
+ $('todayButton').hidden=!past&&st.date===today();
+ $('cycleStatus').textContent=past?'과거 예배일 열람 중 · 기존 기록 유지':has?'첫 취합 기준 · '+new Date(ss.firstPasteAt+CYCLE_MS).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+' 이후 새 예배일로 이동':'첫 붙여넣기부터 24시간 후 새 예배일로 이동합니다.';
+}
+function scheduleCycle(){clearTimeout(cycleTimer);if(st.followLatest===false)return;let at=session().firstPasteAt;let delay=Number.isFinite(at)&&at>0?at+CYCLE_MS-Date.now():60*1000;cycleTimer=setTimeout(()=>{checkRollover();scheduleCycle()},Math.max(500,Math.min(60*1000,delay>0?delay:60*1000)))}
+function checkRollover(now=Date.now()){
+ if(st.followLatest===false)return false;
+ let ss=initRaw(),has=Number.isFinite(ss.firstPasteAt)&&ss.firstPasteAt>0;
+ if(st.date!==today()&&(!has||now-ss.firstPasteAt>=CYCLE_MS)){
+  // Preserve the previous dated session. Moving the view does not erase entries.
+  flushLive();st.date=today();st.followLatest=true;selected.clear();loadRaw();save();render();toast('새 예배일로 이동 · 이전 출결 기록은 보존됩니다.');return true;
+ }
+ if(st.followLatest===undefined){st.followLatest=true;if(!has&&trim(ss.rawText)&&st.date===today())markFirstPaste(now);save();renderCycle()}
+ return false
+}
+function setRawLine(r,e){let ss=initRaw(),lines=ss.rawText.split('\n'),match=l=>{let p=l.trim().replace(/\\+$/,'').split('/').map(trim);return p.length>=3&&norm(p[1])===norm(r.group)&&norm(p[2])===norm(r.name)},first=lines.findIndex(match);if(first===-1)lines.push(entryLine(r,e));else{lines[first]=entryLine(r,e);lines=lines.filter((l,i)=>i===first||!match(l))}ss.rawText=lines.filter((l,i)=>l||i>0).join('\n');ss.sourceIds=[...new Set([...ss.sourceIds,r.id])];$('paste').value=ss.rawText}
+function applyPaste(force=false){clearTimeout(liveTimer);let ss=initRaw(),original=$('paste').value,val=cleanRaw(original);
+ if(original!==val)$('paste').value=val;
+ if(!force&&val===ss.rawText)return;
+ let started=trim(val)&&markFirstPaste();if(started){save();renderCycle();scheduleCycle()}
+ let {parsed,notes,blocked}=parseLines(val),n=0,other=0,blank=0,ids=new Set(parsed.map(x=>x.r.id)),removed=0,previous=ss.sourceIds||[];
+ let oldEntries=ss.entries,priorPending=ss.pendingEntries||{},newEntries={},pending={};
+ for(let {r,pre,post} of parsed){let e=oldEntries[r.id]||priorPending[r.id]||{};newEntries[r.id]={...e,pre,post,wa:trim(e.post)===trim(post)?(e.wa||''):''};if(r.active)n++;else other++;if(!post)blank++}
+ for(let [id,e] of Object.entries({...priorPending,...oldEntries}))if(!ids.has(id)){if(blocked)pending[id]=e;selected.delete(id);if(oldEntries[id])removed++}
+ ss.entries=newEntries;ss.pendingEntries=blocked?pending:{};ss.sourceIds=[...ids];ss.rawText=val;
+ save();render();
+ $('liveStatus').textContent='● 자동 반영 완료';$('importResult').textContent='원문 반영 '+parsed.length+'명 (보고 대상 '+n+'명 / 참고 '+other+'명)'+(blank?' · 사후 빈 값 '+blank+'명':'')+(removed?' · 삭제 '+removed+'명':'')+(notes.length?'\n\n확인 사항 '+notes.length+'건\n'+notes.join('\n')+(blocked?'\n※ 오류 행과 새 원문에 없는 이전 출결은 보고에서 제외됩니다. 오류를 수정하면 다시 반영됩니다.':''):'');
+}
+function flushLive(){applyPaste(false)}
+function scheduleLive(e){if(e?.isComposing)return;if(trim(cleanRaw($('paste').value))&&markFirstPaste()){save();renderCycle();scheduleCycle()}clearTimeout(liveTimer);$('liveStatus').textContent='● 변경 반영 중…';liveTimer=setTimeout(()=>applyPaste(false),350)}
+function updatePosts(items){flushLive();let ss=initRaw(),n=0;
+ for(let {r,value} of items){if(!r)continue;let e=ss.entries[r.id]||{};ss.entries[r.id]={...e,post:attendanceValue(value),wa:trim(e.post)===attendanceValue(value)?(e.wa||''):''};setRawLine(r,ss.entries[r.id]);n++}
+ save();render();$('liveStatus').textContent='● 자동 반영 완료';$('importResult').textContent='사후출결 '+n+'명 수정 · 원문과 보고서 동기화 완료';toast('사후출결 '+n+'명 수정')
+}
+function mergeText(text){flushLive();let ss=initRaw(),{parsed,notes}=parseLines(text);if(trim(cleanRaw(text))&&markFirstPaste()){save();renderCycle();scheduleCycle()}for(let {r,pre,post} of parsed){let e=ss.entries[r.id]||{};let nextPost=post||e.post||'';ss.entries[r.id]={...e,pre:pre||e.pre||'',post:nextPost,wa:trim(e.post)===trim(nextPost)?(e.wa||''):''};setRawLine(r,ss.entries[r.id])}
+ save();render();$('liveStatus').textContent='● 자동 반영 완료';$('importResult').textContent='추가 취합 '+parsed.length+'명'+(notes.length?'\n확인 사항 '+notes.length+'건\n'+notes.join('\n'):'');toast('추가 취합 '+parsed.length+'명 반영');return parsed.length
+}
+function nextId(){return 'r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
+function openAtt(id){flushLive();let r=st.roster.find(r=>r.id===id),e=entry(id);if(!r)return;editId=id;$('attTitle').textContent=r.name+' · '+r.group+' · 개인 출결 수정';$('editPre').value=e.pre||'';$('editPost').value=e.post||'';$('editOverride').value=e.wa||'';$('editReason').value=e.reason||'';$('editDay').value=e.day||'';$('editPlan').value=e.plan||'';$('attDialog').showModal()}
+function openMember(id){flushLive();let r=st.roster.find(r=>r.id===id)||{};memberId=id||null;$('memberTitle').textContent=id?'명단 수정':'명단 추가';$('mName').value=r.name||'';$('mCohort').value=r.cohort||'';$('mKind').value=r.kind||'입교';$('mGroup').value=r.group||'';$('mLeader').value=r.leader||'';$('mOrder').value=r.order??'';$('mActive').checked=id?!!r.active:true;$('memberDialog').showModal()}
+function openOrder(){$('orderPaste').value=sortedSheet().map(r=>r.name).join('\n');$('orderError').textContent='';$('orderDialog').showModal()}
+function saveOrder(){let list=$('orderPaste').value.trim().split(/\r?\n/).map(trim).filter(Boolean),rs=active(),ids=[],errs=[];for(let l of list){let p=l.split(/[\t/]/).map(trim).filter(Boolean);let hits=rs.filter(r=>p.length===1?norm(r.name)===norm(p[0]):norm(r.group)===norm(p[0])&&norm(r.name)===norm(p[1]));if(hits.length!==1)errs.push(l+': '+(hits.length?'동명이인, 구역 필요':'명단 불일치'));else if(ids.includes(hits[0].id))errs.push(l+': 중복');else ids.push(hits[0].id)}let missing=rs.filter(r=>!ids.includes(r.id));if(missing.length)errs.push('누락: '+missing.map(r=>r.name+'('+r.group+')').join(', '));if(errs.length){$('orderError').textContent=errs.join('\n');return}ids.forEach((id,i)=>st.roster.find(r=>r.id===id).order=i+1);st.orderMode='custom';save();render();$('orderDialog').close();toast('구글 시트 순서 저장')}
+async function copy(text,success){if(!text){toast('복사할 내용이 없습니다.');return}try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);toast(success);return}}catch(e){}let a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.left='-9999px';document.body.append(a);a.focus();a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();if(ok)toast(success);else{let dlg=document.createElement('dialog');dlg.className='dlg';let h=document.createElement('h2');h.textContent='복사할 내용';let ta=document.createElement('textarea');ta.className='raw';ta.value=text;let b=document.createElement('button');b.textContent='닫기';b.onclick=()=>{dlg.close();dlg.remove()};dlg.append(h,ta,b);document.body.append(dlg);dlg.showModal();ta.focus();ta.select();toast('Ctrl+C로 선택된 내용을 복사하세요.')}} 
+function saveBackup(){flushLive();let blob=new Blob([JSON.stringify(st,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='출결관리_백업_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('백업 파일 저장')}
+function validBackup(x){return x&&x.schema===1&&Array.isArray(x.roster)&&x.roster.every(r=>typeof r.id==='string'&&typeof r.name==='string'&&typeof r.group==='string')&&new Set(x.roster.map(r=>r.id)).size===x.roster.length&&x.sessions&&typeof x.sessions==='object'&&Array.isArray(x.rules)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)}
+$('date').onchange=e=>changeDate(e.target.value);$('sessionList').onchange=e=>{if(e.target.value)changeDate(e.target.value)};$('service').onchange=e=>{session().service=trim(e.target.value)||'청년회';st.service=session().service;save();render()}
+$('paste').oninput=scheduleLive;$('paste').oncompositionend=scheduleLive;$('paste').onblur=flushLive;$('paste').addEventListener('paste',()=>checkRollover());$('todayButton').onclick=()=>changeDate(today());
+$('sample').onclick=()=>{if(confirm('원본 엑셀의 예시 출결을 이 날짜의 원문에 반영할까요? 현재 원문과 출결을 대체합니다.')){$('paste').value=SEED.sample;applyPaste(true)}};
+$('mergeImport').onclick=()=>{flushLive();$('mergePaste').value='';$('mergeDialog').showModal()};
+$('mergeApply').onclick=()=>{if(!trim($('mergePaste').value)){toast('추가 취합할 내용을 입력하세요.');return}mergeText($('mergePaste').value);$('mergeDialog').close()};
+$('clearSession').onclick=()=>{if(confirm(st.date+'의 출결 내역만 초기화할까요? 명단은 유지됩니다.')){clearTimeout(liveTimer);session().entries={};session().pendingEntries={};session().rawText='';session().sourceIds=[];delete session().firstPasteAt;selected.clear();loadRaw();save();render();scheduleCycle();toast('이 날짜 출결 초기화 완료')}};
+$('attSearch').oninput=renderAtt;$('attFilter').onchange=renderAtt;$('memberSearch').oninput=renderMembers;$('memberFilter').onchange=renderMembers;$('cohortFilter').onchange=renderMembers;
+$('saveAtt').onclick=()=>{let r=st.roster.find(r=>r.id===editId);if(!r)return;session().entries[editId]={pre:attendanceValue($('editPre').value),post:attendanceValue($('editPost').value),wa:$('editOverride').value,reason:trim($('editReason').value),day:trim($('editDay').value),plan:trim($('editPlan').value)};setRawLine(r,session().entries[editId]);save();$('attDialog').close();render();toast('개인 출결 저장 · 원문 동기화')};
+$('fillBlankPre').onclick=()=>{flushLive();let items=st.roster.filter(r=>trim(entry(r.id).pre)&&!trim(entry(r.id).post)).map(r=>({r,value:entry(r.id).pre}));if(!items.length){toast('채울 빈 사후출결이 없습니다.');return}if(confirm('사후출결이 비어 있고 사전출결이 있는 '+items.length+'명의 실제 출결을 사전과 동일하게 확정할까요?'))updatePosts(items)};
+$('fillSelectedPre').onclick=()=>{flushLive();let items=st.roster.filter(r=>selected.has(r.id)&&trim(entry(r.id).pre)).map(r=>({r,value:entry(r.id).pre}));if(!items.length){toast('선택 인원 중 사전출결이 있는 사람이 없습니다.');return}if(confirm('선택 인원 중 사전출결이 있는 '+items.length+'명의 사후출결을 사전과 동일하게 변경할까요?'))updatePosts(items)};
+$('fillSelectedValue').onclick=()=>{flushLive();let value=trim($('bulkPost').value),rs=st.roster.filter(r=>selected.has(r.id));if(!rs.length){toast('인원을 선택하세요.');return}if(!value){toast('적용할 출결값을 입력하세요.');return}if(confirm(rs.length+'명의 사후출결을 '+value+'(으)로 변경할까요?'))updatePosts(rs.map(r=>({r,value})))};
+$('clearSelection').onclick=()=>{selected.clear();renderAtt()};
+$('selectVisible').onchange=e=>{for(let id of visibleIds)e.target.checked?selected.add(id):selected.delete(id);renderAtt()};
+$('attBody').onchange=e=>{let t=e.target;if(t.dataset.select!==undefined){t.checked?selected.add(t.dataset.select):selected.delete(t.dataset.select);renderSelection()}else if(t.dataset.field){commitInline(t);scheduleAttOrder()}};
+$('attBody').oninput=e=>{if(e.target.dataset.field&&!e.isComposing)commitInline(e.target)};
+$('attBody').addEventListener('compositionend',e=>{if(e.target.dataset.field)commitInline(e.target)});
+$('attBody').addEventListener('focusout',e=>{if(e.target.dataset.field){if(!e.target.checkValidity()){let r=st.roster.find(r=>r.id===e.target.dataset.id);e.target.value=entry(r.id)[e.target.dataset.field]||'';e.target.setCustomValidity('');toast('구분 기호 / 는 입력할 수 없습니다.')}scheduleAttOrder()}});
+$('attBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.field&&!e.isComposing){e.preventDefault();commitInline(e.target);if(e.target.checkValidity())e.target.blur()}});
+$('attBody').onclick=e=>{let b=e.target.closest('button[data-same]');if(!b)return;let r=st.roster.find(r=>r.id===b.dataset.same);if(r&&trim(entry(r.id).pre))updatePosts([{r,value:entry(r.id).pre}])};
+
+$('saveMember').onclick=()=>{let r={id:memberId||nextId(),name:trim($('mName').value),cohort:trim($('mCohort').value),kind:trim($('mKind').value),group:trim($('mGroup').value),leader:trim($('mLeader').value),order:$('mOrder').value?Number($('mOrder').value):null,active:$('mActive').checked};if(!r.name||!r.group){toast('이름과 구역을 입력하세요.');return}if(r.active&&!r.cohort){toast('보고 대상의 기수를 입력하세요.');return}if(st.roster.some(x=>x.id!==r.id&&ckey(x)===ckey(r))){toast('같은 구역과 이름이 이미 있습니다.');return}if(memberId){let idx=st.roster.findIndex(x=>x.id===memberId),old=st.roster[idx];for(let ss of Object.values(st.sessions)){if(typeof ss.rawText!=='string')continue;ss.rawText=ss.rawText.split('\n').map(l=>{let parts=l.trim().replace(/\\+$/,'').split('/').map(trim);if(parts.length>=3&&norm(parts[1])===norm(old.group)&&norm(parts[2])===norm(old.name))return [r.kind||parts[0],r.group,r.name,...parts.slice(3)].join('/');return l}).join('\n')}st.roster[idx]=r;loadRaw()}else st.roster.push(r);if(r.order&&st.orderMode==='custom')st.roster.filter(x=>x.id!==r.id&&x.active&&x.order>=r.order).forEach(x=>x.order++);save();$('memberDialog').close();render();toast('명단 저장')};
+$('addMember').onclick=()=>openMember();$('bulkAdd').onclick=()=>{$('bulkPaste').value='';$('bulkError').textContent='';$('bulkDialog').showModal()};$('saveBulk').onclick=()=>{let add=[],errors=[],seen=new Set(st.roster.map(ckey));for(let [i,l] of $('bulkPaste').value.split(/\r?\n/).entries()){if(!trim(l))continue;let p=l.split('/').map(trim);if(p.length<4||p.length>5||p.slice(0,4).some(v=>!v)){errors.push((i+1)+'행: 양식 오류');continue}let r={id:nextId(),cohort:p[0],kind:p[1],group:p[2],name:p[3],leader:p[4]||'',active:true,order:null};if(seen.has(ckey(r))){errors.push((i+1)+'행: 동일 구역·이름 중복');continue}seen.add(ckey(r));add.push(r)}if(errors.length){$('bulkError').textContent=errors.join('\n');return}if(!add.length){$('bulkError').textContent='추가할 명단을 입력하세요.';return}st.roster.push(...add);save();render();$('bulkDialog').close();toast(add.length+'명 추가')};
+$('order2').onclick=openOrder;$('saveOrder').onclick=saveOrder;$('alphaOrder').onclick=()=>{st.orderMode='alpha';save();render();$('orderDialog').close();toast('가나다순 설정')};
+$('copyTelegram').onclick=()=>{flushLive();let rs=reportRows(),c=counts(rs);if(!rs.length){toast('선택한 범위에 보고 대상이 없습니다.');return}let missing=detailRows(rs).some(detailMissing);if((c.missing+c.unknown||missing||parseLines(initRaw().rawText).blocked)&&!confirm('원문 오류, 미출석·미취합·미분류 또는 사유/대책 미입력 건이 있을 수 있습니다. 현재 결과를 그대로 복사할까요?'))return;copy(reportText(rs),'텔레그램 보고문 복사 완료')};
+function copyPostOnly(){flushLive();let rs=postRows(),vals=rs.map(r=>rawSheet(entry(r.id).post));if(!rs.length){toast('복사할 대상이 없습니다.');return}if(vals.some(v=>!v)&&!confirm('사후출결 미입력인 빈 행이 있습니다. 구글 시트의 이름 정렬과 명단이 일치하고 빈 값도 그대로 붙여넣을까요?'))return;copy(vals.join('\n'),'사후출결 '+rs.length+'행 복사 완료 (이름 오름차순)')}
+$('copySheet').onclick=$('quickCopy').onclick=copyPostOnly;
+$('applyRange').onclick=()=>{if(setReportRange($('rangeStart').value,$('rangeEnd').value))toast('텔레그램 보고 기수 범위 저장')};$('clearRange').onclick=()=>{setReportRange('','');toast('전체 기수로 변경')};
+$('onlyMissingDetails').onchange=()=>renderDetails();
+$('detailList').oninput=e=>{if(e.target.dataset.reportField&&!e.isComposing)commitReportDetail(e.target)};
+$('detailList').addEventListener('compositionend',e=>{if(e.target.dataset.reportField)commitReportDetail(e.target)});
+$('detailList').onchange=e=>{if(e.target.dataset.reportField)commitReportDetail(e.target)};
+$('detailList').onclick=e=>{let b=e.target.closest('button[data-history-apply]');if(!b)return;let r=detailRows().find(r=>r.id===b.dataset.historyApply);if(!r)return;let h=historicalDetails(r);if((h.reason||h.plan)&&confirm(r.name+'님의 이번 사유·대책이 아래 이전 기록과 동일한가요?\n\n'+historyDescription(h)+'\n\n비어 있는 항목에만 적용합니다.'))applyHistoricalDetails([r])};
+$('applyAllHistory').onclick=()=>{let rows=detailRows().filter(r=>{let h=historicalDetails(r);return h.reason||h.plan});if(!rows.length)return;let preview=rows.map(r=>r.name+' ('+r.cohort+')'+'\n'+historyDescription(historicalDetails(r))).join('\n\n');if(confirm('아래 '+rows.length+'명의 이번 사유·대책이 이전 기록과 동일한지 확인해 주세요. 빈칸만 채웁니다.\n\n'+preview))applyHistoricalDetails(rows)};
+$('copyNamed').onclick=()=>{flushLive();copy(['이름\t사후출결',...postRows().map(r=>r.name+'\t'+rawSheet(entry(r.id).post))].join('\n'),'이름 포함 검토용 복사 완료')};
+$('copyAll').onclick=()=>{flushLive();copy(['구분\t구역\t이름\t사전출결\t사후출결',...st.roster.map(r=>[r.kind,r.group,r.name,entry(r.id).pre||'',entry(r.id).post||''].join('\t'))].join('\n'),'전체 사전·사후 복사 완료')};
+$('addRule').onclick=()=>{let raw=trim($('ruleRaw').value);if(!raw){toast('원문 값을 입력하세요.');return}st.rules=st.rules.filter(r=>norm(r.raw)!==norm(raw));st.rules.push({raw,cat:$('ruleCat').value});$('ruleRaw').value='';save();render();toast('변환 규칙 저장')};
+$('backup').onclick=$('downloadBackup').onclick=saveBackup;$('restore').onclick=()=>$('backupFile').click();$('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!validBackup(x))throw Error('파일 형식 불일치');if(!confirm('현재 명단과 모든 저장 출결을 이 백업으로 교체하시겠습니까?'))return;clearTimeout(liveTimer);st=x;selected.clear();loadRaw();checkRollover();save();render();scheduleCycle();toast('백업 복원 완료')}catch(err){toast('유효한 출결 백업 파일이 아닙니다.')}finally{e.target.value=''}};
+$('resetApp').onclick=()=>{if(confirm('모든 명단 변경·출결·규칙을 초기 상태로 되돌릴까요? 먼저 백업하시기를 권장합니다.')){clearTimeout(liveTimer);st=initial();selected.clear();loadRaw();save();render();scheduleCycle();toast('전체 초기화 완료')}};
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page||b.dataset.go)go(b.dataset.page||b.dataset.go);if(b.dataset.att)openAtt(b.dataset.att);if(b.dataset.member)openMember(b.dataset.member);if(b.dataset.toggle){let r=st.roster.find(x=>x.id===b.dataset.toggle);if(!r)return;if(!r.active&&!r.cohort){openMember(r.id);toast('보고 대상에 포함하려면 기수를 입력하세요.');return}if(confirm(r.name+'님을 보고 대상에서 '+(r.active?'제외':'포함')+'할까요?')){r.active=!r.active;save();render();toast('보고 대상 변경')}}if(b.dataset.src){sheetSource=b.dataset.src;document.querySelectorAll('[data-src]').forEach(x=>x.classList.toggle('active',x.dataset.src===sheetSource));renderReport()}if(b.dataset.rule!==undefined){st.rules.splice(Number(b.dataset.rule),1);save();render()}});
+showVersion();loadRaw();checkRollover();render();scheduleCycle();window.addEventListener('focus',()=>{checkRollover();scheduleCycle()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkRollover();scheduleCycle()}});window.addEventListener('beforeunload',flushLive);
+</script>
+</body>
+</html>
